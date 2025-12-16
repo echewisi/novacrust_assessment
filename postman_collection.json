@@ -1,0 +1,577 @@
+{
+    "info": {
+        "_postman_id": "wallet-service-collection",
+        "name": "Wallet Service API",
+        "description": "API collection for the NestJS Wallet Service",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        },
+        {
+            "key": "walletId1",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "walletId2",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Wallets",
+            "item": [
+                {
+                    "name": "Create Wallet",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.collectionVariables.set('walletId1', jsonData.id);",
+                                    "",
+                                    "pm.test('Status code is 201', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test('Response has wallet id', function () {",
+                                    "    pm.expect(jsonData).to.have.property('id');",
+                                    "});",
+                                    "",
+                                    "pm.test('Balance is 0', function () {",
+                                    "    pm.expect(jsonData.balance).to.eql(0);",
+                                    "});",
+                                    "",
+                                    "pm.test('Currency is USD', function () {",
+                                    "    pm.expect(jsonData.currency).to.eql('USD');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Second Wallet",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.collectionVariables.set('walletId2', jsonData.id);",
+                                    "",
+                                    "pm.test('Status code is 201', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Wallets",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Response is an array', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Wallet by ID",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Response has wallet and transactions', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('wallet');",
+                                    "    pm.expect(jsonData).to.have.property('transactions');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/{{walletId1}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "{{walletId1}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Non-existent Wallet (404)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 404', function () {",
+                                    "    pm.response.to.have.status(404);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/00000000-0000-0000-0000-000000000000",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "00000000-0000-0000-0000-000000000000"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Fund Wallet",
+            "item": [
+                {
+                    "name": "Fund Wallet",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Wallet balance updated', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.wallet.balance).to.eql(100);",
+                                    "});",
+                                    "",
+                                    "pm.test('Transaction created', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.transaction.type).to.eql('FUND');",
+                                    "    pm.expect(jsonData.transaction.amount).to.eql(100);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 100\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/{{walletId1}}/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "{{walletId1}}",
+                                "fund"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Fund Wallet with Idempotency Key",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 50,\n  \"idempotencyKey\": \"unique-fund-key-123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/{{walletId1}}/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "{{walletId1}}",
+                                "fund"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Fund with Invalid Amount (Negative)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 400', function () {",
+                                    "    pm.response.to.have.status(400);",
+                                    "});",
+                                    "",
+                                    "pm.test('Error message about positive number', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.message).to.include('Amount must be a positive number');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": -50\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/{{walletId1}}/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "{{walletId1}}",
+                                "fund"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Fund Non-existent Wallet (404)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 404', function () {",
+                                    "    pm.response.to.have.status(404);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 100\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/00000000-0000-0000-0000-000000000000/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "00000000-0000-0000-0000-000000000000",
+                                "fund"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Transfer",
+            "item": [
+                {
+                    "name": "Transfer Between Wallets",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Transfer successful', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.have.property('fromWallet');",
+                                    "    pm.expect(jsonData).to.have.property('toWallet');",
+                                    "    pm.expect(jsonData.transactions).to.have.lengthOf(2);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fromWalletId\": \"{{walletId1}}\",\n  \"toWalletId\": \"{{walletId2}}\",\n  \"amount\": 25\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/transfer",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "transfer"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Transfer with Idempotency Key",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fromWalletId\": \"{{walletId1}}\",\n  \"toWalletId\": \"{{walletId2}}\",\n  \"amount\": 10,\n  \"idempotencyKey\": \"unique-transfer-key-456\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/transfer",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "transfer"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Transfer with Insufficient Balance (400)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 400', function () {",
+                                    "    pm.response.to.have.status(400);",
+                                    "});",
+                                    "",
+                                    "pm.test('Error is Insufficient Balance', function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.error).to.eql('Insufficient Balance');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fromWalletId\": \"{{walletId2}}\",\n  \"toWalletId\": \"{{walletId1}}\",\n  \"amount\": 999999\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/transfer",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "transfer"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Transfer to Non-existent Wallet (404)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test('Status code is 404', function () {",
+                                    "    pm.response.to.have.status(404);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"fromWalletId\": \"{{walletId1}}\",\n  \"toWalletId\": \"00000000-0000-0000-0000-000000000000\",\n  \"amount\": 10\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallets/transfer",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallets",
+                                "transfer"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
